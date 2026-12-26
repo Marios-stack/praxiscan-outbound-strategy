@@ -1,0 +1,12 @@
+{
+  "name": "outbound-strategy",
+  "version": "0.1.13",
+  "description": "Outbound strategy: the user's own outbound skills (lookalike lists, qualification, contacts, campaign builder, Instantly upload) as the authoritative process, plus ColdIQ GTM skills (cold email, signals, list building, frameworks and templates) as subordinate knowledge and gated execution.",
+  "keywords": [
+    "outbound",
+    "cold email",
+    "list building",
+    "Cold IQ",
+    "Instantly"
+  ]
+}
