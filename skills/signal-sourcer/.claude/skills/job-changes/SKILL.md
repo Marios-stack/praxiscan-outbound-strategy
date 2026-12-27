@@ -8,6 +8,8 @@ description: Job change signal tracking for B2B outbound. Use when the user asks
 > **Provider order (user's rule).** For any LinkedIn-based search, providers that charge no credits run first: Cold IQ data, then Clay MCP search, then paid providers. See "LinkedIn-based sourcing" in `outbound-orchestrator/references/house-rules.md`.
 
 
+> **User's playbooks:** `signal-playbooks/references/new-hires.md` (people new in a role) and `former-champions.md` (clients' former staff). They win over this file.
+
 # Job Change Signals
 
 Job changes are the #2 buying signal by purchase correlation. New leaders have a mandate for early wins, vendor amnesty period, and budget air cover. Response rate is 3x higher than cold outreach, with peak engagement at days 14-45.

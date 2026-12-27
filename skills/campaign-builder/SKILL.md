@@ -31,7 +31,7 @@ Context (does not change these rules): `references/coldiq-context.md` has ColdIQ
 
 ### Structure (always)
 
-- **3 emails** in every campaign.
+- **3 emails** in every campaign. Two only when the user asks for two.
 - Email 2 is sent **3 days** after email 1, and email 3 **4 days** after email 2.
 - Email 1 has a subject. Emails 2 and 3 have an **empty subject** so they go as replies in the same thread.
 
@@ -56,6 +56,7 @@ Principles, taken from the campaigns built so far and the Cold IQ copy guidance:
 
 Example of the expected density (one sentence, 6 blocks):
 `{{RANDOM | Θα μπορούσαμε | Μπορούμε}} να {{RANDOM | σας βοηθήσουμε | σας υποστηρίξουμε}} να {{RANDOM | αναλάβετε | εξυπηρετήσετε}} {{RANDOM | περισσότερους και μεγαλύτερους πελάτες | περισσότερους αλλά και πιο ποιοτικούς πελάτες | μεγαλύτερο όγκο πελατών}}, {{RANDOM | παίρνοντας πάνω μας | αναλαμβάνοντας εμείς | καλύπτοντας εμείς}} {{RANDOM | την εξυπηρέτηση | την υποστήριξη | την καθημερινή υποστήριξη}} για ορισμένους πελάτες σας.`
+- No spam-trigger words anywhere in the email, not only in the subject. Check every spintax option too.
 - One CTA per email, ending in a question.
 - Do not use the em dash (U+2014). Don't suggest open or click tracking.
 - Keep the subject short, with a spin of 2 to 3 options (e.g. `{{RANDOM | ημερολόγιο | calendar}}`).
@@ -64,7 +65,7 @@ Example of the expected density (one sentence, 6 blocks):
 HTML format of the body (text-only campaigns still use this markup):
 - Each paragraph in `<div>...</div>`, a blank line as `<div><br /></div>` between paragraphs.
 - `&` written as `&amp;` (F&amp;B).
-- End with `<div><br />{{accountSignature}} </div>`.
+- End with `<div><br />{{accountSignature}} </div>`. If that signature is in a different language from the copy, write a plain-text signature with spintax in the copy's language instead.
 
 ## 4. Variables the copy needs
 

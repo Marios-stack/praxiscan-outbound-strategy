@@ -20,6 +20,7 @@ These are the user's standing rules. When a skill (especially a ColdIQ skill) sa
 - If Cold IQ Unlimited is not active (`get_credit_balance`), Clay goes first.
 - Clay's limits, filters and what does cost credits: `people-list-from-companies/references/clay-search.md`. Clay enrichments and functions (emails, phones, research) DO cost Clay credits: never run them without approval.
 - Lookalike searches (DiscoLike) are website-based, not LinkedIn-based; this order does not change them.
+- **Job listings** follow the source tiers in `signal-playbooks/references/job-listings.md` (Cold IQ data first where it covers the country, then LinkedIn Jobs, the country's own boards, Indeed, Google Jobs and regional boards). Clay has no job search, so it is skipped there.
 
 ## Company lists
 - Default employee segments: 1-10, 11-50, 51-200, 201-500, 501-1000. Higher ranges only when asked, using the standard LinkedIn / Sales Navigator buckets (1001-5000, 5001-10000, 10001+).
@@ -27,15 +28,19 @@ These are the user's standing rules. When a skill (especially a ColdIQ skill) sa
 - No employee data: use revenue as a proxy (e.g. revenue under 1M goes to 1-10) and note it.
 - An international company with no Greek LinkedIn company page gets its global LinkedIn company page.
 - Every table and sheet name of a company list carries the source term (e.g. "Master – DiscoLike").
+- Deliver as many qualified companies as exist: every company that matches the criteria, and none that does not.
+- When targeting one country, leave out any company with serious doubt that it belongs there (for example a foreign country domain).
 - Lookalike lists: deliver only qualified companies (Cold IQ Scoring); delete the non-fit rows completely. Seed companies are never in the delivered lists.
 
 ## Contacts
 - Max 2 contacts per company, ideally 1 C-Suite + 1 Marketing/Brand/Social.
 - The user's seniority rule by company size:
   - 1-10: Founder / Owner / President / CEO, then whoever does marketing or social.
-  - 11-50: C-Suite (CEO / GM / President) + Head / Manager of Marketing / Brand / Social.
+  - 11-50: C-Suite (CEO / GM / President) + Director / Head / Manager of Marketing / Brand / Social.
   - 51-200: Director / Head / Manager of Marketing / Brand / Social / Digital first, C-Suite second.
-  - 201+: not defined; ask the user.
+  - 201-500 and 500+: same as 51-200.
+  - The departments follow the offer being sold. Marketing / Brand / Social fits content and marketing offers; for another offer, agree the departments with the user and keep the seniority logic.
+- Always run the full waterfall for contacts and emails, provider after provider, until a valid result is found or the providers run out. Never stop partway.
 - When a contacts task has no job titles, propose the seniority rule above as the titles and confirm with the user before running (people-list-from-companies requires titles and never guesses them).
 - **Instantly check per person, not per company:** every time a person or email is found, look them up in Instantly. Last contact less than 3 months ago, or already queued in a campaign: not added to any campaign. Signal/timing campaigns: rejected and not stored. Non-timing campaigns: full lead process, then stored in the shared waiting list with their target campaign. Steps and link: `people-list-from-companies/references/contact-gates.md`.
 - **Signal campaigns, company first:** the only fit gate is whether the company can benefit from the services being sold. Everything else (the person's role, active ads, a relevant job ad, a new product, and for content offers weak or good video) is a bonus that ranks leads and never rejects them. For consumer-facing offers the company need not be 100% B2C, but a consumer tendency is wanted. See `company-qualification/references/signal-lead-scoring.md`.
@@ -51,6 +56,11 @@ These are the user's standing rules. When a skill (especially a ColdIQ skill) sa
 - Every URL is a clickable cell (domain, LinkedIn profiles and pages, any other URL). Emails stay plain text in Sheets; in an .xlsx file they become `mailto:` links. Files (.xlsx/CSV) only when the user asks.
 
 ## Copy and sending
+- **Signature in the language of the copy.** If `{{accountSignature}}` is in another language, write the signature as plain text with spintax instead (closing, name, title, company).
+- **English campaigns:** normalize company names with the same logic as Greek ones: the short name people use, no legal forms (Ltd, LLC, Inc, GmbH) or filler (Group, Agency) unless the word is part of the identity. First name as the person uses it, no vocative.
+- Ideas offered to a lead never repeat something it already published. New ideas on a format it already uses are welcome.
+- Instantly variables cannot hold spintax: vary long variables such as openers between leads yourself. Read each opener together with the next sentence and fix repeated words.
+- Any date or event in an opener or idea must still be true 3 weeks after it is written.
 - ColdIQ skills may draft copy; nothing goes to Instantly until the user has seen and approved the final text.
 - **Heavy spintax in every campaign, without being asked:** at least 2 blocks per free sentence, 3 to 5 options each, minimum 8 / 6 / 4 blocks in emails 1 / 2 / 3. Claims, numbers and merge fields stay outside. Details in `campaign-builder` section 3.
-- Final campaigns follow campaign-builder: 3 emails, delays 3 and 4 days, spintax, stable claims, no em dash, no open/click tracking.
+- Final campaigns follow campaign-builder: 3 emails (2 only when the user asks), delays 3 and 4 days, spintax, stable claims, no em dash, no open/click tracking.

@@ -6,6 +6,8 @@ description: Content engagement signal tracking for B2B outbound. Use when the u
 > **outbound-strategy precedence (added on top of ColdIQ's original text).** This ColdIQ skill is subordinate to the user's own skills (`lookalike-companies-list-building`, `company-qualification`, `people-list-from-companies`, `campaign-builder`, `instantly-upload`) and to the house rules in `outbound-orchestrator`. If a user skill covers this process, run the user skill and use this one only as context. On any conflict, the user's rules win. Before any tool call this skill drives (Cold IQ MCP or other), show the user the process (steps, tools, providers, estimated credits) and wait for approval. Copy written with this skill is a draft: it never goes to Instantly or any sending tool until the user has seen and approved the final text.
 
 
+> **User's playbook:** `signal-playbooks/references/client-engagement.md` for engagement on clients' LinkedIn content. It wins over this file.
+
 # Content Engagement Signals
 
 Content engagement signals span INBOUND and POSTBOUND categories in the taxonomy. They reveal brand awareness, category interest, and research activity. LinkedIn engagement = 30 points (Tier 2). Webinar attendance = 25 points. These are warm prospects who already know you.

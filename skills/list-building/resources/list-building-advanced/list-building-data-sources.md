@@ -45,6 +45,8 @@ Underused and alternative data sources organized by category. Many accessible vi
 
 ## Job Boards & Hiring Signals
 
+> Which job sources to use and in what order (tiers per country): the user's `signal-playbooks/references/job-listings.md`. This table is background only.
+
 | Source | What You Get | Sales Signal | Why Underused |
 |---|---|---|---|
 | **Greenhouse** | Job posts, company info, tech in descriptions | Hiring = budget = growth | Requires scraping each ATS |

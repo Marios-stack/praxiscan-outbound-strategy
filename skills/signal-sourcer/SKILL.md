@@ -46,7 +46,7 @@ Analyze the user's request and delegate to the appropriate sub-skill. If the req
 |---|---|---|
 | Job changes, new roles, champion tracking, vendor amnesty period, days 14-45 | **job-changes** | Read `{SKILL_BASE}/.claude/skills/job-changes/SKILL.md` |
 | Funding rounds, Series A/B/C, new budget, post-raise outreach | **funding** | Read `{SKILL_BASE}/.claude/skills/funding/SKILL.md` |
-| Hiring signals, job postings, missing roles, leaving employees, skills targeting | **hiring** | Read `{SKILL_BASE}/.claude/skills/hiring/SKILL.md` |
+| Hiring signals, job postings, missing roles, leaving employees, skills targeting | **hiring** | Read `{SKILL_BASE}/.claude/skills/hiring/SKILL.md`; for sourcing job listings and running the campaign, the user's `signal-playbooks/references/job-listings.md` wins |
 | Website visitors, RB2B, pixel tracking, IP identification, visitor alerts | **website-visitors** | Read `{SKILL_BASE}/.claude/skills/website-visitors/SKILL.md` |
 | Company events, M&A, expansion, IPO, product launches, leadership changes | **company-events** | Read `{SKILL_BASE}/.claude/skills/company-events/SKILL.md` |
 | Tech stack changes, vendor switches, new tool adoption, BuiltWith | **tech-changes** | Read `{SKILL_BASE}/.claude/skills/tech-changes/SKILL.md` |

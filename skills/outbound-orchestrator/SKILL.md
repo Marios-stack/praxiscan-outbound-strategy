@@ -15,6 +15,7 @@ Read `references/house-rules.md` at the start of every outbound task. It applies
    - `lookalike-companies-list-building`: lookalike company lists from seed domains (DiscoLike via Cold IQ).
    - `company-qualification`: qualifying and scoring companies.
    - `people-list-from-companies`: contacts and verified emails for a list of companies.
+   - `signal-playbooks`: campaigns that start from a signal, from sources to upload.
    - `cold-email-anatomy`: the user's rules for every part of a cold email (subject, opener, value proposition, social proof, CTA) and the user's templates library.
    - `creative-ideas-campaign`: the Creative Ideas copy framework (3 personalized ideas in bullets).
    - `campaign-builder`: the final 3-email campaign with spintax.
@@ -31,7 +32,10 @@ The user's skills carry `references/coldiq-context.md` files with curated ColdIQ
 |---|---|---|
 | Who to target / ICP for a new segment | Ask the user; draft with `define-icp` (protocol 3) | `persona-mapping`, `account-selection` |
 | Companies that look like seed companies | `lookalike-companies-list-building` | its `coldiq-context.md` |
-| Companies from a signal (funding, hiring, job changes, tech, events, competitors) | `signal-sourcer` and its sub-skills (protocol 3), then `company-qualification` with `references/signal-lead-scoring.md` (company gate, then lead score), before any contact or email spend | `buying-signals-6`, `gtm-plays-11`, bridgebound and trigger skills |
+| Companies or people from a signal (job listings, new hires, clients' former staff, engagement, market activity), or where to find job listings | `signal-playbooks`, with `company-qualification/references/signal-lead-scoring.md` (company gate, then lead score) before any contact or email spend | `signal-sourcer` and its sub-skills, `buying-signals-6`, `gtm-plays-11` |
+| Other signals (funding, tech changes, events, competitors) | `signal-sourcer` and its sub-skills (protocol 3), then the same company gate and lead score | bridgebound and trigger skills |
+| Run a signal on a schedule | `signal-playbooks/references/automation.md` | — |
+| Agencies as partners, re-engaging positive replies | `signal-playbooks/references/partners-and-reengagement.md` | `re-engagement` |
 | Companies or people from LinkedIn-type filters | Provider order in house rules ("LinkedIn-based sourcing"): Cold IQ data, then Clay, then paid providers | `list-building` |
 | Qualify / score / filter companies | `company-qualification` | its `coldiq-context.md` |
 | Contacts and emails at companies | `people-list-from-companies` | its `coldiq-context.md` |

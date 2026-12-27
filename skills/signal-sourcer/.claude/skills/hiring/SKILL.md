@@ -8,6 +8,8 @@ description: Hiring signal tracking for B2B outbound. Use when the user asks abo
 > **Provider order (user's rule).** For any LinkedIn-based search, providers that charge no credits run first: Cold IQ data, then Clay MCP search, then paid providers. See "LinkedIn-based sourcing" in `outbound-orchestrator/references/house-rules.md`.
 
 
+> **User's playbook:** for sourcing job listings (LinkedIn, then national job boards, then Indeed) and turning them into a campaign, follow `signal-playbooks/references/job-listings.md`. It wins over this file.
+
 # Hiring Signals
 
 Hiring is the #6 buying signal by purchase correlation. It reveals budget allocation, growth trajectory, and priority areas. Hiring signals include new roles posted, missing roles at a company, leaving employees, and skills-based targeting.

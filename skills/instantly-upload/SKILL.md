@@ -83,7 +83,7 @@ Map two kinds of fields: everything the copy uses, and the information useful to
 
 ### Verify
 
-- Check the response counts: uploaded, duplicates, blocklist, invalid, skipped.
+- Check the response counts: uploaded, duplicates, blocklist, invalid, skipped. If `remaining_in_plan` is under 50, tell the user.
 - Read back at least one lead (`GET /instantly/leads/{id}`) and confirm that first_name, company_name and the custom variables are stored correctly, including Greek characters.
 
 ## 4. Report

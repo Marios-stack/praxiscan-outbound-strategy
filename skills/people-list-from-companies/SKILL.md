@@ -51,7 +51,7 @@ Run the providers in this exact order. Each next provider runs only for companie
    - **Leads Factory** is the backup for HarvestAPI ONLY: use it only if HarvestAPI fails (errors, timeouts, refuses). Never as an extra step after a working HarvestAPI.
 
 Notes:
-- Search by company domain and/or LinkedIn company URL plus the given titles.
+- Search by company domain and/or LinkedIn company URL plus the given titles. In `find_people`, never mix domains and LinkedIn URLs in one call.
 - Find the provider through its dedicated tool or `search_endpoints` + `get_endpoint_details`, and check the price before running.
 - If a provider needs the user's own API key or is not connected, report it and move to the next one. Don't stop the whole waterfall.
 - From the candidates, select up to 2 per company using the given priorities. Keep the others as alternates in the table.
@@ -102,15 +102,16 @@ For each selected contact, confirm they still work at the company and that it is
 
 For each confirmed contact:
 
-1. **Work email:** the Cold IQ email waterfall (email/find, e.g. `find_email` or the Email preset column) with full name, company domain and LinkedIn URL.
+1. **Work email:** the Cold IQ email waterfall (email/find, e.g. `find_email` or the Email preset column) with full name, company domain and LinkedIn URL. If it returns nothing valid, go on provider by provider, until one gives a valid email: Findymail (by name, then by LinkedIn profile), LeadMagic, Lima Data, Icypeas, AI Ark, Prospeo; FullEnrich last, only for the best leads. Re-check prices and run providers that charge only on success first.
 2. **Verify every email found with Findymail**, work or personal.
    - Only **valid** counts. Catch-all, risky, unknown or invalid do NOT count: treat as not found and continue.
+   - If Findymail times out, retry once later in the run. Still no answer means not valid; note it.
 3. **Personal email fallback**, only if there is no valid work email:
    - Use ALL Cold IQ providers that find personal emails, one after another, **cheapest first**. Check the current price of each (`describe_provider_action` / endpoint details) at run time and sort by credits (e.g. Linkup, LeadMagic, Lima Data; re-check, prices change).
    - Verify each result with Findymail.
 4. **Check the found email in Instantly** (`references/contact-gates.md`, Gate 1), including emails sent to leads that were later deleted. Same rule as section 4.
 5. **Stop at the first valid email.** A valid work email means no personal provider runs for that contact. A valid personal email from one provider means no further providers.
-6. Reject any email whose domain is unrelated to the contact's company (another company, an association, an external agency): it is not a valid email for this contact, even if Findymail says valid. Personal webmail from the personal fallback is allowed. Greek campaigns: foreign contacts (not certain to speak Greek) are not selected.
+6. An address at a previous employer is wrong, even if valid. Reject any email whose domain is unrelated to the contact's company (another company, an association, an external agency): it is not a valid email for this contact, even if Findymail says valid. Personal webmail from the personal fallback is allowed. Greek campaigns: foreign contacts (not certain to speak Greek) are not selected.
 7. Write the final valid email to ONE **Email** column whether it is work or personal; record Email type, Email status and Email source alongside.
 8. Estimate total cost in the plan, including Findymail (about 3.5 credits per check) and the personal providers, and report the real spend at the end.
 
